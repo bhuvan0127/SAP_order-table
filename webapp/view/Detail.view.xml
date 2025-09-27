@@ -1,0 +1,16 @@
+<mvc:View
+    controllerName="order.controller.Detail"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page title="Product Details" showNavButton="true" navButtonPress=".onNavBack">
+        <VBox class="sapUiSmallMargin">
+            <Text text="ProductID: {SelectedProduct>ProductID}" />
+            <Text text="ProductName: {SelectedProduct>ProductName}" />
+            <Text text="Region: {SelectedProduct>Region}" />
+            <Text text="BookedDate: {SelectedProduct>BookedDate}" />
+            <Text text="DeliveredDate: {SelectedProduct>DeliveredDate}" />
+            <Text text="Status: {SelectedProduct>Status}" />
+            <Text text="Address: {SelectedProduct>Address}" />
+        </VBox>
+    </Page>
+</mvc:View>

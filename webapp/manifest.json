@@ -1,0 +1,111 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "order",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.18.7",
+      "toolsId": "3453b15a-ce5d-44e4-9732-0fb86d24ab0f"
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.140.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "order.i18n.i18n"
+        }
+      },
+      "Products":{
+      "type":"sap.ui.model.json.JSONModel",
+      "uri":"items.json"
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "order.view",
+        "async": true,
+        "viewPath": "order.view"
+      },
+      "routes": [
+        {
+          "name": "RouteView1",
+          "pattern": "",
+          "target": [
+            "TargetView1"
+          ]
+        },
+        {
+          "name":"RouteDetail",
+          "pattern":"detail/{productId}",
+          "target":"TargetDetail"
+        }
+      ],
+      "targets": {
+        "TargetView1": {
+          "viewName": "View1",
+          "viewLevel": 1
+        },
+        "TargetDetail": {
+      "viewName": "Detail",
+      "viewLevel": 2
+      }
+    }
+    },
+    "rootView": {
+      "viewName": "order.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

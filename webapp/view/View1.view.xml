@@ -1,0 +1,99 @@
+<mvc:View controllerName="order.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m">
+    
+    <MessageStrip 
+           id="msgstr"
+           text="Products ordered"
+           type="Information" 
+           showIcon="true"
+           showCloseButton="true"
+           class="sapUiMediumMarginBottom"/>
+           <!-- #initiate page -->
+    <Page id="page" title="{i18n>title}">
+        <Table id="productsTable"
+        alternateRowColors="true"
+        contextualWidth="Auto"
+        mode="SingleSelectLeft"
+        headerText="ORDERS."
+        items="{Products>/Products}">
+        <headerToolbar>
+        <Toolbar >
+        <Button 
+          icon="sap-icon://detail-view"
+          text="Details"
+          press=".onViewDetails"
+          ></Button>
+        <Button 
+            icon="sap-icon://add"
+            text="Add"
+            press=".onAdd"/>
+        <Button 
+            icon="sap-icon://edit"
+            text="Edit"
+            press=".onEdit"/>
+        <Button 
+            icon="sap-icon://delete"
+            text="Delete"
+            press=".onDelete"/>
+        <ToolbarSpacer />
+        <Title text="search here.." level="H4" style="Bold" />
+        <ToolbarSpacer />
+        <SearchField
+            width = "60%"
+            search=".onSearch"/>
+        </Toolbar>
+        </headerToolbar>
+
+        <columns>
+            <Column>
+                <header>
+                <Text text="ProductID"></Text>
+                </header>
+            </Column>
+            <Column>
+                <header>
+                <Text text="ProductName"></Text>
+                </header>
+            </Column>
+            <Column >
+                <header>
+                <Text text="Region" textAlign="Center"></Text>
+                </header>
+            </Column>
+            <Column  hAlign="Start" vAlign="Bottom">
+                <header>
+                <Text text="BookedDate"></Text>
+                </header>
+            </Column>
+            <Column hAlign="Start">
+                <header>
+                <Text text="DeliveredDate"></Text>
+                </header>
+            </Column>
+            <Column>
+                <header>
+                <Text text="Status"></Text>
+                </header>
+            </Column>
+            <Column>
+                <header>
+                <Text text="Address"></Text>
+                </header>
+            </Column>
+        </columns>
+        <ColumnListItem >
+            <cells>
+                <Text text="{Products>ProductID}"></Text>
+                <Text text="{Products>ProductName}"></Text>
+                <Text text="{Products>Region}"></Text>
+                <Text text="{Products>BookedDate}"></Text>
+                <Text text="{Products>DeliveredDate}"></Text>
+                <Text text="{Products>Status}"></Text>
+                <Text text="{Products>Address}"></Text>
+            </cells>
+        </ColumnListItem>
+</Table>
+</Page>
+</mvc:View>
